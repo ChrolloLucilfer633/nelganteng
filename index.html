@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Echo Point</title>
+
+<style>
+:root {
+  --green: #2e7d32;
+  --light: #e8f5e9;
+  --card: #ffffff;
+  --orange: #ff9800;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--light);
+}
+
+header {
+  background: var(--green);
+  color: white;
+  padding: 16px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.container {
+  padding: 16px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+}
+
+.points {
+  font-size: 48px;
+  font-weight: bold;
+  color: var(--green);
+}
+
+.status {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #555;
+}
+
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.btn-scan {
+  background: var(--green);
+  color: white;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.btn-scan:disabled {
+  background: #9ccc9c;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.menu-card {
+  border-radius: 12px;
+  background: #f9f9f9;
+  padding: 12px;
+  text-align: center;
+  border: 1px solid #ddd;
+}
+
+.menu-card h4 {
+  margin: 6px 0;
+}
+
+.menu-card p {
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+.menu-card button {
+  background: var(--orange);
+  color: white;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.menu-card button:disabled {
+  background: #ccc;
+}
+
+.footer {
+  text-align: center;
+  font-size: 13px;
+  color: #666;
+  padding: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>🌱 Echo Point</header>
+
+<div class="container">
+
+  <!-- POINT -->
+  <div class="card">
+    <div>Total Poin Kamu</div>
+    <div class="points" id="totalPoin">0</div>
+    <div class="status" id="hasilScan">Belum scan sampah</div>
+  </div>
+
+  <!-- SCAN -->
+  <div class="card">
+    <h3>♻️ Scan Sampah</h3>
+    <button id="scanBtn" class="btn-scan" onclick="scanSampah()">
+      Scan Sekarang
+    </button>
+  </div>
+
+  <!-- INFO SAMPAH -->
+  <div class="card">
+    <h3>📋 Jenis Sampah & Poin</h3>
+    <ul>
+      <li>🧴 Plastik +10 poin</li>
+      <li>📄 Kertas +8 poin</li>
+      <li>🥫 Kaleng +15 poin</li>
+      <li>🍌 Organik +5 poin</li>
+    </ul>
+  </div>
+
+  <!-- MENU -->
+  <div class="card">
+    <h3>🍽️ Menu Kantin</h3>
+
+    <div class="menu-grid">
+
+      <div class="menu-card">
+        <h4>🍛 Nasi Goreng</h4>
+        <p>30 poin</p>
+        <button onclick="tukar(30, 'Nasi Goreng')">Tukar</button>
+      </div>
+
+      <div class="menu-card">
+        <h4>🥤 Es Teh</h4>
+        <p>10 poin</p>
+        <button onclick="tukar(10, 'Es Teh')">Tukar</button>
+      </div>
+
+      <div class="menu-card">
+        <h4>🍗 Ayam Geprek</h4>
+        <p>40 poin</p>
+        <button onclick="tukar(40, 'Ayam Geprek')">Tukar</button>
+      </div>
+
+      <div class="menu-card">
+        <h4>🍜 Mie Ayam</h4>
+        <p>25 poin</p>
+        <button onclick="tukar(25, 'Mie Ayam')">Tukar</button>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  Echo Point © Kampus Go Green
+</div>
+
+<script>
+let totalPoin = 0;
+let isScanning = false;
+
+const totalPoinEl = document.getElementById("totalPoin");
+const hasilScanEl = document.getElementById("hasilScan");
+const scanBtn = document.getElementById("scanBtn");
+
+// SCAN (ANTI BUG & STABIL)
+function scanSampah() {
+  if (isScanning) return;
+
+  isScanning = true;
+  scanBtn.disabled = true;
+  hasilScanEl.innerText = "🔄 Memindai sampah...";
+
+  setTimeout(() => {
+    const jenis = ["Plastik", "Kertas", "Kaleng", "Organik"];
+    const hasil = jenis[Math.floor(Math.random() * jenis.length)];
+
+    let poin = 0;
+    if (hasil === "Plastik") poin = 10;
+    if (hasil === "Kertas") poin = 8;
+    if (hasil === "Kaleng") poin = 15;
+    if (hasil === "Organik") poin = 5;
+
+    totalPoin += poin;
+    totalPoinEl.innerText = totalPoin;
+    hasilScanEl.innerText = `✅ ${hasil} (+${poin} poin)`;
+
+    isScanning = false;
+    scanBtn.disabled = false;
+  }, 1200);
+}
+
+// TUKAR (ANTI FREEZE)
+function tukar(poin, nama) {
+  if (totalPoin < poin) {
+    alert("❌ Poin kamu tidak cukup");
+    return;
+  }
+
+  totalPoin -= poin;
+  totalPoinEl.innerText = totalPoin;
+  alert(`✅ Berhasil menukar ${nama}`);
+}
+</script>
+
+</body>
+</html>
